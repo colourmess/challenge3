@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="icon"
+      href="resources/favicon.ico"
+      type="image/x-icon"
+      sizes="96x96"
+    />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans&display=swap" rel="stylesheet">
+
+
+    <title>Simple Coffee Listing | devChallenges.io</title>
+
+    <!--You are welcome to delete these styles or modify them in your own stylesheet -->
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        min-height: 100vh;
+        background-color: #111315;
+        font-family: 'DM Sans', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding: 20px;
+      }
+      body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 250px;
+        background: url("resources/bg-cafe-lg.jpg") no-repeat center top/cover;
+        z-index: -1; /* lai fons būtu aiz satura */
+      }
+      .container {
+        background-color: #1B1D1F;
+        width: 90%;
+        max-width: 1200px;
+        border-radius: 20px;
+        padding: 40px;
+        margin: 60px 0;
+      }
+      h1 {
+        font-weight: 700;
+        font-size: 32px;
+        color: #FEF7EE;
+        text-align: center;
+        margin-bottom: 10px;
+      }
+      p {
+        color: #4d5562;
+        text-align: center;
+        margin: 0 auto 20px;
+        max-width: 600px;
+        background: url("resources/vector.svg") no-repeat center
+      }
+      .button-choice {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 30px;
+      }
+      button {
+        color: #FEF7EE;
+        font-weight: 600;
+        border: none;
+        border-radius: 5px;
+        background-color: #1B1D1F;
+        padding: 8px 10px; 
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+      button:hover {
+        background-color: #6F757C;
+      }
+      .active {
+        background-color: #4D5562;
+      }
+      .coffee {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 40px;
+      }
+      .rating {
+        color: #FEF7EE;
+        font-size: 13px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .prod img {
+        height: 250px;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 10px;
+      }
+      .text {
+        display: flex;
+        align-items: center;
+        margin-bottom: 8px;
+      } 
+      .text h2 {
+        color: #FEF7EE;
+        font-size: 14px;
+      }
+      .price {
+        background-color: #BEE3CC;
+        color: #111315;
+        border-radius: 5px;
+        padding: 5px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-left: auto;
+      }
+      .prod span img {
+        width: 25px;
+        height: 25px;
+      }
+      .out {
+        color: #ED735D;
+        font-weight: 600;
+        margin-left: auto;
+      }
+      .not {
+        color: #4D5562;
+        font-size: 12px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+      }
+      .sold {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 14px;
+      }
+      .author-info {
+        font-size: 14px;
+        text-align: center;
+        margin-top: 16px;
+        color: rgb(55, 65, 81);
+      }
+
+      .author-info a {
+        text-decoration: none;
+      }
+      @media (max-width: 768px) {
+        .container {
+          padding: 20px;
+        }
+        
+        .coffee {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Our Collection</h1>
+      <p>Introducing our Coffee Collection, a selection of unique coffees from different roast types and origins, expertly roasted in small batches and shipped fresh weekly.</p>
+      <div class="button-choice">
+        <button id="all-products" class="active">All Products</button>
+        <button id="available-now">Available Now</button>
+      </div>
+      <div class="coffee">
+        <div class="prod" data-available="true">
+          <img src="resources/cappuccino.png">
+          <div class="text">
+            <h2>Cappucino</h2>
+            <span class="price">$5.20</span>
+          </div>
+            <span class="rating"><img src="resources/Star_fill.svg">4.7 <span class="not"> (65 votes)</span></span>
+          
+        </div>
+        <div class="prod" data-available="true">
+          <img src="resources/housecoffee.png">
+          <div class="text">
+            <h2>House Coffee</h2>
+            <span class="price">$3.50</span>
+          </div>
+          <span class="rating"><img src="resources/Star_fill.svg">4.85 <span class="not"> (14 votes)</span></span>
+        </div>
+        <div class="prod" data-available="true">
+          <img src="resources/espresso.png">
+          <div class="text">
+            <h2>Espresso</h2>
+            <span class="price">$2.50</span>
+          </div>
+          <span class="rating"><img src="resources/Star_fill.svg">4.9 <span class="not"> (55 votes)</span></span>
+        </div>
+        <div class="prod" data-available="true">
+          <img src="resources/coffeelatte.png">
+          <div class="text">
+            <h2>Coffee Latte</h2>
+            <span class="price">$4.50</span>
+          </div>
+          <span class="rating"><img src="resources/Star_fill.svg">5.0 <span class="not"> (23 votes)</span></span>
+        </div>
+        <div class="prod" data-available="false">
+          <img src="resources/Chocolate.png">
+          <div class="text">
+            <h2>Chocolate Coffee</h2>
+            <span class="price">$4.50</span>
+          </div>
+          <div class="sold">
+            <span class="rating"><img src="resources/Star_fill.svg">4.65 <span class="not"> (122 votes)</span></span>
+            <span class="out">Sold out</span>
+          </div>
+        </div>
+        <div class="prod" data-available="true">
+          <img src="resources/valentine.png">
+          <div class="text">
+            <h2>Valentine Special</h2>
+            <span class="price">$5.50</span>
+          </div>
+          <span class="not"><img src="resources/Star.svg">No ratings</span>
+        </div>
+      </div>
+    </div>
+  
+    <div class="author-info">
+      Coded by <a href="#">Arta</a> | Challenge by
+      <a href="https://www.devchallenges.io?ref=challenge" target="_blank"
+        >devChallenges.io</a
+      >.
+    </div>
+     <script>
+      // Add functionality to filter buttons
+      document.addEventListener('DOMContentLoaded', function() {
+        const allProductsBtn = document.getElementById('all-products');
+        const availableNowBtn = document.getElementById('available-now');
+        const products = document.querySelectorAll('.prod');
+        
+        allProductsBtn.addEventListener('click', function() {
+          allProductsBtn.classList.add('active');
+          availableNowBtn.classList.remove('active');
+          
+          products.forEach(product => {
+            product.style.display = 'block';
+          });
+        });
+        
+        availableNowBtn.addEventListener('click', function() {
+          availableNowBtn.classList.add('active');
+          allProductsBtn.classList.remove('active');
+          
+          products.forEach(product => {
+            const isAvailable = product.getAttribute('data-available') === 'true';
+            product.style.display = isAvailable ? 'block' : 'none';
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
